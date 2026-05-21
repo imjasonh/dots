@@ -7,6 +7,12 @@ import (
 	"testing"
 )
 
+func TestMain(m *testing.M) {
+	// Cloud/CI environments often set NO_COLOR; color tests need ANSI output enabled.
+	_ = os.Unsetenv("NO_COLOR")
+	os.Exit(m.Run())
+}
+
 func TestANSIColorFunctions(t *testing.T) {
 	for _, tt := range []struct {
 		desc string
