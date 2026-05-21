@@ -38,7 +38,15 @@ func TestANSIColorFunctions(t *testing.T) {
 	}
 }
 
+// withoutNOColor clears NO_COLOR for tests that assert ANSI escape sequences.
+func withoutNOColor(t *testing.T) {
+	t.Helper()
+	t.Setenv("NO_COLOR", "")
+}
+
 func TestBackgroundOption(t *testing.T) {
+	withoutNOColor(t)
+
 	// Load existing red image from testdata
 	f, err := os.Open("testdata/red.png")
 	if err != nil {
@@ -96,6 +104,8 @@ func containsSubstring(s, substr string) bool {
 }
 
 func TestBackgroundColorQuantization(t *testing.T) {
+	withoutNOColor(t)
+
 	// Test that different background colors are properly quantized and applied
 	f, err := os.Open("testdata/white.png")
 	if err != nil {
@@ -177,6 +187,8 @@ func TestBackgroundColorQuantization(t *testing.T) {
 }
 
 func TestBackgroundColorNil(t *testing.T) {
+	withoutNOColor(t)
+
 	// Test that nil background doesn't add background codes
 	f, err := os.Open("testdata/purple.png")
 	if err != nil {
